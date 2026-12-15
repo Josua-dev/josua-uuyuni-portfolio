@@ -1,0 +1,11 @@
+node_modules/
+react-pressure/
+react-shadcn/
+tools/
+.git
+tunnel-fix-verify*.test.js
+_verify*
+_repro*
+/_*.png
+preview.html
+.vercel/

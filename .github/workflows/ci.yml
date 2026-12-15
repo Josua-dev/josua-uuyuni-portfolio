@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build the site
+        run: python build.py
+      - name: Syntax-check every script (sources + minified)
+        run: |
+          node --check assets/js/data.js
+          node --check assets/js/main.js
+          for f in assets/js/min/*.js; do node --check "$f"; done
+      - name: Assert build artefacts and hashed references
+        run: |
+          test -s sitemap.xml
+          test -s robots.txt
+          test -s og-image.svg
+          test -s assets/js/projects-index.json
+          # built pages must reference hashed min assets only (no bare .min.js)
+          if grep -hoE '(src|href)="[^"]*\.min\.(js|css)"' index.html projects.html stack.html about.html contact.html | grep -vE '\.[0-9a-f]{8}\.min\.'; then
+            echo "unhashed min asset referenced in built pages" >&2; exit 1
+          fi
+          # no Windows backslash paths in built pages
+          if grep -q 'assets\\' index.html projects.html stack.html about.html contact.html; then
+            echo "backslash path in built pages" >&2; exit 1
+          fi
+          # one prerendered case study per project
+          slugs=$(python -c "import json;print(' '.join(json.load(open('assets/js/projects-index.json'))['slugs']))")
+          for s in $slugs; do test -s "$s.html" || { echo "missing $s.html" >&2; exit 1; }; done
+      - name: Check internal links in built pages resolve
+        run: |
+          python - <<'PY'
+          import glob, os, re, sys
+          pages = glob.glob("*.html")
+          missing = []
+          for pg in pages:
+              text = open(pg, encoding="utf-8").read()
+              for href in re.findall(r'href="([^"#]+)(?:#[^"]*)?"', text):
+                  if href.startswith(("http://", "https://", "mailto:", "data:")):
+                      continue
+                  path = href.split("?")[0]
+                  if path and not os.path.exists(path):
+                      missing.append(f"{pg} -> {href}")
+          if missing:
+              print("\n".join(missing)); sys.exit(1)
+          print(f"internal links OK across {len(pages)} pages")
+          PY

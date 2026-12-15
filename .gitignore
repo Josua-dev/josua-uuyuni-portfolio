@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+_verify*
+_repro*
+/_*.png
+preview.html
+.vercel/
+tunnel-fix-verify*.test.js

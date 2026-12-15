@@ -1,0 +1,10 @@
+{
+  "name": "josua-uuyuni-portfolio",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "build": "python build.py",
+    "preview": "python build.py preview.html"
+  }
+}
