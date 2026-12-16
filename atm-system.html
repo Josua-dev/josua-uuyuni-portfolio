@@ -43,7 +43,7 @@ var ext=false;try{if(document.referrer)ext=new URL(document.referrer).origin!==l
 if(!r&&!m&&s.getItem('jsu-nav'))d.classList.add('arriving');
 else if(!r&&!m&&!ext)d.classList.add('intro-active');
 s.removeItem('jsu-nav');}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/css/min/style.565baa6d.min.css">
+<link rel="stylesheet" href="assets/css/min/style.173d1b18.min.css">
 </head>
 <body data-page="project">
 <main id="main"><div id="project"><noscript><p class="wrap" style="padding-top:24px"><a href="index.html">Home</a> · <a href="projects.html">Work</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></p></noscript><div class="wrap detail-hero"><nav class="crumbs" aria-label="Breadcrumb"><a class="link" href="projects.html">Work</a><span>/</span><span>NAMIBIAN-EXPRESS-BANK-ATM-SYSTEM-PYTHON</span></nav><h1 class="h1">Namibian Express Bank ATM</h1><p class="lede" style="margin-top:28px;max-width:40ch">A fully featured, terminal-based ATM simulation in pure Python 3 — no external libraries — with a 30-test suite.</p><div class="btn-row" style="margin-top:36px"><a class="btn" href="https://github.com/Josua-dev/NAMIBIAN-EXPRESS-BANK-ATM-SYSTEM-PYTHON" target="_blank" rel="noopener" data-track="github" data-project="atm-system">View on GitHub <span class="arr">↗</span></a></div><dl class="meta-grid"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Primary language</dt><dd>Python</dd></div><div><dt>Category</dt><dd>Software engineering</dd></div><div><dt>Repository</dt><dd><a class="link" href="https://github.com/Josua-dev/NAMIBIAN-EXPRESS-BANK-ATM-SYSTEM-PYTHON" target="_blank" rel="noopener">NAMIBIAN-EXPRESS-BANK-ATM-SYSTEM-PYTHON</a></dd></div></dl></div><div class="wrap"><div class="split"><div class="label">Overview</div><div class="content"><p>A terminal ATM with a clean separation between screens and flows (atm.py), data operations (database.py) and terminal UI helpers (ui.py), backed by an automated test suite.</p></div></div><div class="split"><div class="label">What it does</div><div class="content"><ol class="list"><li>PIN authentication with SHA-256 hashing and lockout after three failures.</li><li>Deposits, withdrawals with an insufficient-funds guard, and account-to-account transfers.</li><li>Last-ten transaction history, PIN change and self-service account opening.</li><li>Coloured ANSI terminal UI with formatted receipts and tables.</li><li>Tests cover persistence, lockout, edge cases, transfers, PIN changes and history ordering.</li></ol></div></div><div class="split"><div class="label">Decisions & challenges</div><div class="content"><ul class="list"><li>Pure Python 3 standard library only — no external libraries.</li><li>Clean separation between screens and flows (atm.py), data operations (database.py) and terminal UI helpers (ui.py).</li></ul></div></div><div class="split"><div class="label">Technology</div><div class="content"><table class="stack-table"><tbody><tr><td>Language</td><td>Python 3 (standard library only)</td></tr><tr><td>Security</td><td>SHA-256 hashed PINs</td></tr><tr><td>Storage</td><td>JSON file persistence</td></tr><tr><td>Testing</td><td>30 automated tests</td></tr></tbody></table></div></div><div class="split"><div class="label">Structure<br><span class="mono">from the repository</span></div><div class="content"><pre class="tree-block">atm_system/
@@ -51,13 +51,13 @@ s.removeItem('jsu-nav');}catch(e){}})();</script>
 ├── database.py
 ├── ui.py
 ├── test_atm.py   (30 tests)
-└── atm_data.json</pre></div></div><a class="next" href="queue-management-system.html"><small>Next project — 09</small><span class="h1">Queue Management System →</span></a></div></div></main><script>window.__PRERENDERED=true;window.__DETAIL=true;</script>
-<script defer src="assets/js/min/data.20d32f93.min.js"></script>
+└── atm_data.json</pre></div></div><a class="next" href="movierec.html"><small>Next project — 08</small><span class="h1">MovieRec →</span></a></div></div></main><script>window.__PRERENDERED=true;window.__DETAIL=true;</script>
+<script defer src="assets/js/min/data.b10731de.min.js"></script>
 <script defer src="assets/js/min/art.f4fa7e20.min.js"></script>
 <script defer src="assets/js/min/logos.924bf6a1.min.js"></script>
 <script defer src="assets/js/min/stack.b8653d15.min.js"></script>
 <script defer src="assets/js/min/preloader.966298ec.min.js"></script>
-<script defer src="assets/js/min/main.7c2dbbbb.min.js"></script>
+<script defer src="assets/js/min/main.e6594d61.min.js"></script>
 <script defer src="assets/js/min/hero-build.416cc81d.min.js"></script>
 </body>
 </html>

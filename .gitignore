@@ -7,3 +7,6 @@ _repro*
 preview.html
 .vercel/
 tunnel-fix-verify*.test.js
+
+.vercel
+.env*

@@ -79,7 +79,7 @@ r = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read()
 JS = ["assets/js/data.js", "assets/js/art.js", "assets/js/logos.js", "assets/js/stack.js", "assets/js/preloader.js", "assets/js/main.js", "assets/js/hero-build.js"]
 # 3D card stages (home only): main.js renders [data-*-3d] hosts into #work and
 # these modules mount a three.js scene into each. Self-guarding, CDN-imported three.
-MODULES = ["assets/js/archive3d.js", "assets/js/road3d.js", "assets/js/find3d.js", "assets/js/case3d.js"]
+MODULES = ["assets/js/archive3d.js", "assets/js/road3d.js", "assets/js/find3d.js", "assets/js/case3d.js", "assets/js/owa3d.js"]
 
 # ---------------------------------------------------------------- minifier
 # Safe one-pass minifier: strips /* */ and // comments only outside string
